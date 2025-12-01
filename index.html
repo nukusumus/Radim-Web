@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Radim Jerabek Video</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --corner-spacing-w: 25vw;
+      --corner-spacing-h: 32vh;
+      --vhs-size: 7vh;
+    }
+
+    html,
+    body {
+      margin: 0;
+      background-color: #111;
+      color: white;
+      font-family: monospace, monospace;
+    }
+
+    .vhs-frame-container {
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      position: relative;
+    }
+
+    .title-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.8) contrast(0.8);
+    }
+
+    .vhs-overlay {
+      pointer-events: none;
+      user-select: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .corner {
+      position: absolute;
+      width: var(--vhs-size);
+      ;
+      height: var(--vhs-size);
+      ;
+      border: 2px solid white;
+      box-sizing: border-box;
+    }
+
+    .top-left {
+      top: var(--corner-spacing-h);
+      left: var(--corner-spacing-w);
+      border-right: none;
+      border-bottom: none;
+    }
+
+    .top-right {
+      top: var(--corner-spacing-h);
+      right: var(--corner-spacing-w);
+      border-left: none;
+      border-bottom: none;
+    }
+
+    .bottom-left {
+      bottom: var(--corner-spacing-h);
+      left: var(--corner-spacing-w);
+      border-right: none;
+      border-top: none;
+    }
+
+    .bottom-right {
+      bottom: var(--corner-spacing-h);
+      right: var(--corner-spacing-w);
+      border-left: none;
+      border-top: none;
+    }
+
+    .title-container {
+      position: absolute;
+      display: flex;
+      left: 50%;
+      top: 50%;
+      transform: translateX(-50%) translateY(-50%);
+      flex-direction: column;
+
+      /* Vyska podle vhs ramecku */
+      height: calc(100% - 2 * var(--corner-spacing-h));
+
+      justify-content: space-around;
+    }
+
+    .title-container h1 {
+      color: white;
+      font-size: 4rem;
+      text-shadow: 0 0 20px #fff;
+      text-align: center;
+    }
+
+    .title-container h2 {
+      color: white;
+      font-size: 1.5rem;
+      text-shadow: 0 0 10px #fff;
+      text-align: center;
+    }
+
+
+    .vhs-label {
+      position: absolute;
+      top: 50%;
+      right: var(--corner-spacing-w);
+      /* transform: rotate(90deg) translateY(-50%); */
+      color: white;
+      font-weight: bold;
+      font-size: larger;
+      letter-spacing: 2px;
+      white-space: nowrap;
+      user-select: none;
+      transform: translateX(50%) translateY(-50%) rotate(90deg);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="vhs-frame-container">
+    <img src="title-photo.jpg" alt="Full Screen Image" class="title-img" />
+    <div class="vhs-overlay">
+      <span class="vhs-label">1. 1. 1970</span>
+      <div class="corner top-left"></div>
+      <div class="corner top-right"></div>
+      <div class="corner bottom-left"></div>
+      <div class="corner bottom-right"></div>
+      <div class="title-container">
+        <h1>Radim Jerabek</h1>
+        <h2>Photo | Video | Artist</h2>
+      </div>
+    </div>
+  </div>
+
+  <!-- Portfolio -->
+  <section id="portfolio" class="active">
+    <div class="portfolio-item">
+      <img
+        src="Mirai-slovensko.jpg"
+        alt="Mirai - Slovensko">
+        <span class="project-title">Mirai - Slovensko</span>
+    </div>
+    
+    <div class="portfolio-item">
+      <img
+        src="Mirai-dokola.jpg"
+        alt="Mirai - dokola">
+        <span class="project-title">Mirai - Dokola</span>
+    </div>
+    
+    <div class="portfolio-item">
+      <img
+        src="echo-ahoj.jpg"
+        alt="Echo - ahoj">
+      <span class="project-title">Echo - Ahoj, my se známe?</span>
+    </div>
+    
+    <div class="portfolio-item">
+      <img
+        src="Radimos.jpg"
+        alt="Project 4">
+      <span class="project-title">Cinematography showreel</span>
+    </div>
+
+    <div class="portfolio-item">
+      <img
+        src="Cube.jpg"
+        alt="Mysterious cube">
+      <span class="project-title">Mysterious Cube</span>
+    </div>
+
+    <div class="portfolio-item">
+      <img
+        src="Mirai-Promin.jpg"
+        alt="Mirai - Promiň">
+      <span class="project-title">Mirai - Promiň</span>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="content">
+      <h2>About</h2>
+      <p>Professional videographer specializing in cinematic storytelling. Passionate about capturing moments that
+        matter through dramatic visuals and innovative techniques. Years of experience working with brands, events, and
+        creative projects.</p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="content">
+      <h2>Contact</h2>
+      <p>Ready to bring your vision to life? Get in touch for collaborations, projects, or inquiries.</p>
+      <p><strong>Email:</strong> hello@yourvideographer.com | <strong>Phone:</strong> +1 (555) 123-4567</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div>&copy; 2025 Your Videographer. All rights reserved.</div>
+    <div class="social-links">
+      <a href="#"><img src="ig-color.svg" width="30px" alt=""></a>
+      <a href="#"><img src="ig-color.svg" width="30px" alt=""></a>
+      <a href="#"><img src="ig-color.svg" width="30px" alt=""></a>
+    </div>
+  </footer>
+
+
+</body>
+
+</html>
